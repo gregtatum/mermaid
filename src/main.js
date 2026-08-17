@@ -3,15 +3,11 @@ import { EditorView, basicSetup } from 'codemirror';
 import { StreamLanguage } from '@codemirror/language';
 import { oneDark } from '@codemirror/theme-one-dark';
 
-mermaid.initialize({
-  startOnLoad: false,
-  theme: 'default',
-  // Render labels as SVG <text>, not HTML in <foreignObject>. HTML labels
-  // inherit `color` from the host page (our light-gray body text on the white
-  // preview), which makes them invisible. SVG text carries its own fill.
-  htmlLabels: false,
-  flowchart: { htmlLabels: false },
-});
+// HTML labels (mermaid's default) render label text as HTML in <foreignObject>,
+// so entities like &nbsp; and tags like <br> work — matching a typical docs
+// site. The catch: that HTML inherits `color` from the host page, so #preview
+// sets an explicit dark color (see index.html) to keep labels visible.
+mermaid.initialize({ startOnLoad: false, theme: 'default' });
 
 // ---- A lightweight mermaid syntax mode (no official grammar exists) ----
 const KEYWORDS = new RegExp('^(?:' + [

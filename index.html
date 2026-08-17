@@ -53,6 +53,9 @@
     overflow: auto;
     padding: 16px;
     background: #fff;
+    /* Mermaid HTML labels (<foreignObject>) inherit color from here, so keep
+       it dark — otherwise the body's light-gray --text makes labels invisible. */
+    color: #333;
     display: flex;
     align-items: flex-start;
     justify-content: center;
